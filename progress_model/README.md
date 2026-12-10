@@ -489,6 +489,17 @@ in progress coordinates. Wall and CPU timings are stored by step.
 
 ## Approximations and open questions
 
+### Training compute is not a measured run size
+
+The model's training compute (about 4e27 FLOP in late 2026) is the
+cumulative compute of one continuous frontier run, extrapolated from Grok 3
+with a compute forecast. It is not our estimate of any lab's actual training
+runs. Our rough guess for Anthropic's largest runs in December 2026 is
+2e26 FLOP, about 20× smaller. When comparing against an absolute FLOP
+threshold, such as the 1e25 FLOP exemption in California's SB 27, do not
+take the frontier run size from this model. See
+[input-series provenance](../docs/input-series-provenance.md#not-an-estimate-of-real-training-runs).
+
 ### Calibration is approximate
 
 The reconstruction, software-rate rescale, and doubling-time correction are

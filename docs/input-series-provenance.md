@@ -18,6 +18,27 @@ git show 72a97ea6^:scripts/utilities/xlsx_to_input_csv.py
 git show <sha>^:"inputs/[AI Futures Model] Input Time Series Forecasts.xlsx" > /tmp/forecast.xlsx
 ```
 
+## Not an estimate of real training runs
+
+**Training compute is not a measured run size.** The model's training compute (about 4e27 FLOP
+in late 2026) is the cumulative compute of one continuous frontier run, extrapolated from Grok 3
+with a compute forecast. It is not our estimate of any lab's actual training runs. Our rough guess
+for Anthropic's largest runs in December 2026 is 2e26 FLOP, about 20× smaller. When comparing
+against an absolute FLOP threshold, such as the 1e25 FLOP exemption in California's SB 27, do not
+take the frontier run size from this model.
+
+`training_H100e` integrates to a stock that never resets: the model treats frontier training as
+one continuous run, so the stock is all of the leading lab's frontier training compute to date and
+not the compute of any single run. It reaches about 2.6e27 FLOP at the model's default present
+day (2026.58) and about 4e27 FLOP by the end of 2026 (3.9e27 at 2026.88, 4.5e27 at 2027.0).
+
+From 2026 on, `training_H100e` is 7% of `total_ai_company_H100e` in every row of
+`inputs/input_data.csv`, so the series is a share-of-compute forecast and not a forecast of run
+sizes.
+
+1e25 FLOP is about 1/400 of the model's late-2026 figure and 1/20 of the 2e26 guess. The 2e26
+figure is a guess, not a measurement.
+
 ## The columns are rates, not stocks
 
 `inputs/input_data.csv` has the columns

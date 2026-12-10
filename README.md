@@ -81,6 +81,14 @@ examples, output definitions, and a module map. Parameter defaults and bounds
 live in [progress_model/config.py](progress_model/config.py); input data and its
 sources are described in [Input-series provenance](docs/input-series-provenance.md).
 
+## Known caveats
+
+- **Training compute is not a measured run size.** The model's training compute
+  (about 4e27 FLOP in late 2026) is the cumulative compute of one continuous
+  frontier run extrapolated from Grok 3; our rough guess for Anthropic's largest
+  runs in December 2026 is 2e26 FLOP, about 20× smaller. See
+  [Not an estimate of real training runs](docs/input-series-provenance.md#not-an-estimate-of-real-training-runs).
+
 ## Website pages
 
 | Route | Purpose |
